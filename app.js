@@ -1,4 +1,4 @@
-const APP_BUILD=1;
+const APP_BUILD=2;
 const search=document.getElementById('search');
 const cards=[...document.querySelectorAll('.card')];
 const sections=[...document.querySelectorAll('[data-section]')];

@@ -20,6 +20,7 @@ section h2{font-size:24px;margin:30px 4px 14px;padding-inline-start:12px;border-
 .open{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:104px;border-radius:16px;background:linear-gradient(150deg,#1d2939,#101828);color:#fff;text-decoration:none;padding:20px 18px;border-bottom:4px solid var(--gold)}
 .open:active{transform:scale(.99)}
 .name{font-size:23px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.version{align-self:flex-start;background:rgba(201,162,39,.18);color:var(--gold2);border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:800}
 .hint{color:var(--gold2);font-size:16px;font-weight:700}
 .copy{font:inherit;font-size:16px;font-weight:700;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .copy:active{background:#fffaeb}
