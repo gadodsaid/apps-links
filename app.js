@@ -1,15 +1,19 @@
-const APP_BUILD=3;
+const APP_BUILD=5;
 const search=document.getElementById('search');
 const cards=[...document.querySelectorAll('.card')];
 const sections=[...document.querySelectorAll('[data-section]')];
 const empty=document.getElementById('empty');
-function norm(s){return s.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim()}
-search.addEventListener('input',()=>{
+function norm(s){return s.toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim()}
+const clearSearch=document.getElementById('clearSearch');
+function applySearch(){
   const q=norm(search.value);let visible=0;
+  if(clearSearch)clearSearch.hidden=!search.value;
   cards.forEach(c=>{const show=!q||norm(c.dataset.name).includes(q);c.hidden=!show;if(show)visible++});
   sections.forEach(s=>{s.hidden=![...s.querySelectorAll('.card')].some(c=>!c.hidden)});
   empty.hidden=visible!==0;
-});
+}
+search.addEventListener('input',applySearch);
+if(clearSearch)clearSearch.addEventListener('click',()=>{search.value='';applySearch();search.focus()});
 const toast=document.getElementById('toast');let toastTimer;
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
 document.querySelectorAll('[data-copy]').forEach(btn=>{

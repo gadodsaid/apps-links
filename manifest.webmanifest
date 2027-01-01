@@ -4,9 +4,11 @@
   "description": "صفحة واحدة تجمع روابط التطبيقات، آخر إصدار، بأزرار كبيرة واضحة.",
   "lang": "ar",
   "dir": "rtl",
+  "id": "./",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
+  "categories": ["utilities"],
   "background_color": "#101828",
   "theme_color": "#101828",
   "icons": [
